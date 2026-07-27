@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #F4F0E8;
+  --color-paper: #E7DED0;
+  --color-ink: #151515;
+  --color-charcoal: #242321;
+  --color-maroon: #673438;
+  --color-brass: #B29257;
+  --color-heritage: #263A32;
+  --color-cream: #FBFAF6;
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
+}
+
+:root {
+  --ivory: #F4F0E8;
+  --paper: #E7DED0;
+  --ink: #151515;
+  --charcoal: #242321;
+  --maroon: #673438;
+  --brass: #B29257;
+  --heritage: #263A32;
+  --cream: #FBFAF6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  overscroll-behavior: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-enabled,
+  .cursor-enabled * {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
