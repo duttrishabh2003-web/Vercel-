@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { Download } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { events } from "@/data/events";
@@ -40,7 +41,7 @@ export default function Events() {
             </div>
             <div className="md:col-span-5">
               <h3 className="font-serif text-2xl md:text-3xl text-ink mb-2">{ev.title}</h3>
-              <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-500">
+              <div className="max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-500">
                 <p className="pt-2 text-ink/70 text-sm leading-relaxed">{ev.purpose}</p>
               </div>
             </div>
@@ -54,13 +55,30 @@ export default function Events() {
         ))}
       </div>
 
+      <div className="mt-12 p-8 md:p-10 bg-heritage text-cream rounded-sm border border-cream/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="text-brass text-[10px] uppercase tracking-[0.25em] mb-2">EVENT DOWNLOAD</p>
+            <h3 className="font-serif text-3xl md:text-4xl mb-1">ACC.</h3>
+            <p className="text-cream/60 text-sm">Download the event file.</p>
+          </div>
+          <a
+            href="/downloads/acc.jpg"
+            download="acc.jpg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-brass text-ink text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-cream transition-colors"
+          >
+            <Download size={14} /> DOWNLOAD NOW
+          </a>
+        </div>
+      </div>
+
       <p className="mt-12 text-ink/50 text-sm italic">
         UPCOMING EVENTS WILL APPEAR HERE AS THEY ARE CONFIRMED.
       </p>
 
       <div className="mt-10">
         <Link
-          href="/events"
+          href="/events.html"
           className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-cream text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-maroon transition-colors"
         >
           VIEW ALL EVENTS & MORE <span aria-hidden="true">→</span>

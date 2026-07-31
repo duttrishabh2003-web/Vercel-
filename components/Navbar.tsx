@@ -5,19 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-const links = [
-  { label: "HOME", href: "#hero" },
-  { label: "ABOUT US", href: "#place" },
-  { label: "OUR WORK", href: "#community" },
-  { label: "EVENTS & MORE", href: "/events" },
-  { label: "ARCHIVE", href: "#archive" },
-  { label: "GALLERY", href: "#venue" },
-  { label: "CONTACT", href: "#contact" },
+const sections = [
+  { label: "HOME", href: "#hero", id: "hero" },
+  { label: "THE PLACE", href: "#place", id: "place" },
+  { label: "STORY", href: "#story", id: "story" },
+  { label: "COMMUNITY", href: "#community", id: "community" },
+  { label: "EVENTS", href: "/events.html" },
+  { label: "ARCHIVE", href: "#archive", id: "archive" },
+  { label: "VENUE", href: "#venue", id: "venue" },
+  { label: "PEOPLE", href: "#people", id: "people" },
+  { label: "CONTACT", href: "#contact", id: "contact" },
+  { label: "LOGIN", href: "/login.html" },
 ];
+
+function normalizePath(p: string) {
+  return p.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+}
 
 function resolveHref(pathname: string, href: string) {
   if (href.startsWith("/")) return href;
-  if (pathname === "/") return href;
+  if (normalizePath(pathname) === "/") return href;
   return `/${href}`;
 }
 
@@ -25,6 +32,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -32,11 +40,37 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (normalizePath(pathname) !== "/") return;
+
+    const sectionEls = sections.filter((s) => s.id).map((s) => document.getElementById(s.id as string));
+    const valid = sectionEls.filter(Boolean) as HTMLElement[];
+    if (valid.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length === 0) return;
+        const top = visible.reduce((a, b) => (a.intersectionRatio > b.intersectionRatio ? a : b));
+        setActiveId(top.target.id);
+      },
+      { threshold: [0.2, 0.4, 0.6, 0.8], rootMargin: "-100px 0px -40% 0px" }
+    );
+
+    valid.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const isActive = (s: (typeof sections)[0]) => {
+    if (s.href.startsWith("/")) return normalizePath(pathname) === normalizePath(s.href);
+    return normalizePath(pathname) === "/" && activeId === s.id;
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-cream/90 text-ink backdrop-blur-md border-b border-ink/5"
+          ? "bg-cream/95 text-ink backdrop-blur-md border-b border-ink/5"
           : "bg-transparent text-cream"
       }`}
     >
@@ -49,19 +83,22 @@ export default function Navbar() {
           SUBARNABANIK
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-8 text-[11px] uppercase tracking-[0.18em]">
-          {links.map((l) => (
+        <nav className="hidden xl:flex items-center gap-1 text-[10px] uppercase tracking-[0.16em] bg-black/5 dark:bg-white/5 rounded-full px-2 py-1.5 backdrop-blur-sm">
+          {sections.map((s) => (
             <Link
-              key={l.label}
-              href={resolveHref(pathname, l.href)}
-              className={`hover:text-brass transition-colors ${
-                pathname === "/events" && l.href === "/events"
-                  ? "text-brass"
-                  : ""
+              key={s.label}
+              href={resolveHref(pathname, s.href)}
+              className={`relative px-4 py-2 rounded-full transition-all duration-300 ${
+                isActive(s)
+                  ? "bg-ink text-cream"
+                  : "hover:text-brass hover:bg-black/5"
               }`}
-              data-cursor={l.label}
+              data-cursor={s.label}
             >
-              {l.label}
+              {s.label}
+              {isActive(s) && (
+                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brass" />
+              )}
             </Link>
           ))}
         </nav>
@@ -81,7 +118,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="lg:hidden p-2"
+          className="xl:hidden p-2"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -90,19 +127,17 @@ export default function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-ink text-cream p-6 flex flex-col gap-4 border-t border-cream/10">
-          {links.map((l) => (
+        <div className="xl:hidden absolute top-full left-0 right-0 bg-ink text-cream p-6 flex flex-col gap-2 border-t border-cream/10">
+          {sections.map((s) => (
             <Link
-              key={l.label}
-              href={resolveHref(pathname, l.href)}
-              className={`text-sm uppercase tracking-widest py-2 ${
-                pathname === "/events" && l.href === "/events"
-                  ? "text-brass"
-                  : ""
+              key={s.label}
+              href={resolveHref(pathname, s.href)}
+              className={`text-sm uppercase tracking-widest py-3 border-b border-cream/10 ${
+                isActive(s) ? "text-brass" : ""
               }`}
               onClick={() => setMobileOpen(false)}
             >
-              {l.label}
+              {s.label}
             </Link>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Calendar, MapPin, Users, Building2, ArrowRight } from "lucide-react";
+import { Calendar, MapPin, Users, Building2, ArrowRight, Download } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
@@ -18,7 +18,7 @@ const uses = [
 ];
 
 export const metadata = {
-  title: "Events & More · Subarnabanik Samaj of Calcutta",
+  title: "Events & More - Subarnabanik Samaj of Calcutta",
   description:
     "Confirmed events, venue information and more at Subarnabanik Samaj of Calcutta.",
 };
@@ -85,7 +85,7 @@ export default function EventsPage() {
                   <h3 className="font-serif text-2xl md:text-3xl text-ink mb-2">
                     {ev.title}
                   </h3>
-                  <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-500">
+                  <div className="max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-500">
                     <p className="pt-2 text-ink/70 text-sm leading-relaxed">
                       {ev.purpose}
                     </p>
@@ -115,6 +115,27 @@ export default function EventsPage() {
             UPCOMING EVENTS WILL APPEAR HERE AS THEY ARE CONFIRMED.
           </p>
         </section>
+
+        <section className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-heritage text-cream">
+        <div className="max-w-5xl flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div>
+            <p className="text-brass text-[10px] uppercase tracking-[0.25em] mb-4">
+              EVENT DOWNLOAD
+            </p>
+            <h2 className="font-serif text-4xl md:text-6xl mb-4">ACC.</h2>
+            <p className="text-cream/70 max-w-xl leading-relaxed">
+              Download the event file to keep details handy.
+            </p>
+          </div>
+          <a
+            href="/downloads/acc.jpg"
+            download="acc.jpg"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-brass text-ink text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-cream transition-colors"
+          >
+            <Download size={14} /> DOWNLOAD NOW
+          </a>
+        </div>
+      </section>
 
         <section className="py-24 md:py-32 px-6 md:px-12 lg:px-20 bg-cream">
           <div className="grid lg:grid-cols-2 gap-16 items-start">

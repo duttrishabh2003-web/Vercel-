@@ -3,8 +3,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 
-function getTouch() {
-  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
+function getFinePointer() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function subscribeFinePointer(callback: () => void) {
+  const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const onChange = () => callback();
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }
 
 export default function CustomCursor() {
@@ -12,13 +19,17 @@ export default function CustomCursor() {
   const labelRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState("");
   const [hidden, setHidden] = useState(true);
-  const isTouch = useSyncExternalStore(
-    typeof window === "undefined" ? () => () => {} : () => () => {},
-    typeof window === "undefined" ? () => false : getTouch,
+  const isFinePointer = useSyncExternalStore(
+    typeof window === "undefined" ? () => () => {} : subscribeFinePointer,
+    typeof window === "undefined" ? () => false : getFinePointer,
     () => false
   );
 
   useEffect(() => {
+    if (!isFinePointer) return;
+
+    document.documentElement.classList.add("cursor-enabled");
+
     const onMove = (e: MouseEvent) => {
       setHidden(false);
       const x = e.clientX;
@@ -28,8 +39,8 @@ export default function CustomCursor() {
     };
 
     const onEnter = (e: Event) => {
-      const target = e.target as HTMLElement;
-      const text = target.dataset.cursor || "";
+      const target = (e.target as HTMLElement).closest("[data-cursor]") as HTMLElement | null;
+      const text = target?.dataset.cursor || "";
       setLabel(text);
       gsap.to(dotRef.current, { scale: text ? 0 : 1, duration: 0.2 });
       gsap.to(labelRef.current, { scale: text ? 1 : 0, duration: 0.2 });
@@ -42,17 +53,18 @@ export default function CustomCursor() {
     };
 
     document.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseenter", onEnter, true);
-    document.addEventListener("mouseleave", onLeave, true);
+    document.addEventListener("mouseover", onEnter, true);
+    document.addEventListener("mouseout", onLeave, true);
 
     return () => {
+      document.documentElement.classList.remove("cursor-enabled");
       document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseenter", onEnter, true);
-      document.removeEventListener("mouseleave", onLeave, true);
+      document.removeEventListener("mouseover", onEnter, true);
+      document.removeEventListener("mouseout", onLeave, true);
     };
-  }, []);
+  }, [isFinePointer]);
 
-  if (isTouch) return null;
+  if (!isFinePointer) return null;
 
   return (
     <>

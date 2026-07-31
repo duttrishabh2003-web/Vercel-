@@ -31,9 +31,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} cursor-enabled`}
+      className={`${cormorant.variable} ${manrope.variable}`}
     >
       <body className="font-sans antialiased bg-cream text-ink">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var p=location.pathname;if(p==="/"||p.endsWith(".html"))return;var c=p.replace(/\\/+$/,"");if(c==="/events"||c==="/login"){location.replace(c+".html"+location.search+location.hash);}})();`,
+          }}
+        />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
