@@ -23,7 +23,7 @@ export default function Place() {
   return (
     <section id="place" ref={sectionRef} className="relative py-32 px-6 md:px-12 lg:px-20 bg-ivory overflow-hidden">
       <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <Image src="/images/interior.png" alt="" fill className="object-cover" />
+        <Image src="/images/interior.png" alt="" fill className="object-cover" sizes="100vw" />
       </div>
       <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
         <div>

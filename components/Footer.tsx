@@ -8,17 +8,21 @@ const nav = [
   { label: "The Place", href: "#place" },
   { label: "Story", href: "#story" },
   { label: "Community", href: "#community" },
-  { label: "Events", href: "/events" },
+  { label: "Events", href: "/events.html" },
   { label: "Archive", href: "#archive" },
   { label: "Venue", href: "#venue" },
   { label: "People", href: "#people" },
   { label: "Contact", href: "#contact" },
-  { label: "Login", href: "/login" },
+  { label: "Login", href: "/login.html" },
 ];
+
+function normalizePath(p: string) {
+  return p.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+}
 
 function resolveHref(pathname: string, href: string) {
   if (href.startsWith("/")) return href;
-  if (pathname === "/") return href;
+  if (normalizePath(pathname) === "/") return href;
   return `/${href}`;
 }
 

@@ -10,17 +10,21 @@ const sections = [
   { label: "THE PLACE", href: "#place", id: "place" },
   { label: "STORY", href: "#story", id: "story" },
   { label: "COMMUNITY", href: "#community", id: "community" },
-  { label: "EVENTS", href: "/events" },
+  { label: "EVENTS", href: "/events.html" },
   { label: "ARCHIVE", href: "#archive", id: "archive" },
   { label: "VENUE", href: "#venue", id: "venue" },
   { label: "PEOPLE", href: "#people", id: "people" },
   { label: "CONTACT", href: "#contact", id: "contact" },
-  { label: "LOGIN", href: "/login" },
+  { label: "LOGIN", href: "/login.html" },
 ];
+
+function normalizePath(p: string) {
+  return p.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+}
 
 function resolveHref(pathname: string, href: string) {
   if (href.startsWith("/")) return href;
-  if (pathname === "/") return href;
+  if (normalizePath(pathname) === "/") return href;
   return `/${href}`;
 }
 
@@ -37,7 +41,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (normalizePath(pathname) !== "/") return;
 
     const sectionEls = sections.filter((s) => s.id).map((s) => document.getElementById(s.id as string));
     const valid = sectionEls.filter(Boolean) as HTMLElement[];
@@ -58,8 +62,8 @@ export default function Navbar() {
   }, [pathname]);
 
   const isActive = (s: (typeof sections)[0]) => {
-    if (s.href.startsWith("/")) return pathname === s.href;
-    return pathname === "/" && activeId === s.id;
+    if (s.href.startsWith("/")) return normalizePath(pathname) === normalizePath(s.href);
+    return normalizePath(pathname) === "/" && activeId === s.id;
   };
 
   return (

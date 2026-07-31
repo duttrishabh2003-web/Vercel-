@@ -39,6 +39,7 @@ export default function CommunityGrid() {
                 alt=""
                 fill
                 className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
             <div className="relative z-10">

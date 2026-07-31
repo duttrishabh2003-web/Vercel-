@@ -41,7 +41,7 @@ export default function Events() {
             </div>
             <div className="md:col-span-5">
               <h3 className="font-serif text-2xl md:text-3xl text-ink mb-2">{ev.title}</h3>
-              <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-500">
+              <div className="max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-500">
                 <p className="pt-2 text-ink/70 text-sm leading-relaxed">{ev.purpose}</p>
               </div>
             </div>
@@ -78,7 +78,7 @@ export default function Events() {
 
       <div className="mt-10">
         <Link
-          href="/events"
+          href="/events.html"
           className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-cream text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-maroon transition-colors"
         >
           VIEW ALL EVENTS & MORE <span aria-hidden="true">→</span>

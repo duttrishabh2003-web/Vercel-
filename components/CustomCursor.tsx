@@ -3,8 +3,15 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 
-function getTouch() {
-  return "ontouchstart" in window || navigator.maxTouchPoints > 0;
+function getFinePointer() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+function subscribeFinePointer(callback: () => void) {
+  const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const onChange = () => callback();
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
 }
 
 export default function CustomCursor() {
@@ -12,13 +19,17 @@ export default function CustomCursor() {
   const labelRef = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState("");
   const [hidden, setHidden] = useState(true);
-  const isTouch = useSyncExternalStore(
-    typeof window === "undefined" ? () => () => {} : () => () => {},
-    typeof window === "undefined" ? () => false : getTouch,
+  const isFinePointer = useSyncExternalStore(
+    typeof window === "undefined" ? () => () => {} : subscribeFinePointer,
+    typeof window === "undefined" ? () => false : getFinePointer,
     () => false
   );
 
   useEffect(() => {
+    if (!isFinePointer) return;
+
+    document.documentElement.classList.add("cursor-enabled");
+
     const onMove = (e: MouseEvent) => {
       setHidden(false);
       const x = e.clientX;
@@ -46,13 +57,14 @@ export default function CustomCursor() {
     document.addEventListener("mouseout", onLeave, true);
 
     return () => {
+      document.documentElement.classList.remove("cursor-enabled");
       document.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onEnter, true);
       document.removeEventListener("mouseout", onLeave, true);
     };
-  }, []);
+  }, [isFinePointer]);
 
-  if (isTouch) return null;
+  if (!isFinePointer) return null;
 
   return (
     <>

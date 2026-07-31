@@ -18,7 +18,7 @@ const uses = [
 ];
 
 export const metadata = {
-  title: "Events & More · Subarnabanik Samaj of Calcutta",
+  title: "Events & More - Subarnabanik Samaj of Calcutta",
   description:
     "Confirmed events, venue information and more at Subarnabanik Samaj of Calcutta.",
 };
@@ -85,7 +85,7 @@ export default function EventsPage() {
                   <h3 className="font-serif text-2xl md:text-3xl text-ink mb-2">
                     {ev.title}
                   </h3>
-                  <div className="h-0 overflow-hidden group-hover:h-auto transition-all duration-500">
+                  <div className="max-h-0 overflow-hidden group-hover:max-h-96 transition-all duration-500">
                     <p className="pt-2 text-ink/70 text-sm leading-relaxed">
                       {ev.purpose}
                     </p>

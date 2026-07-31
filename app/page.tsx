@@ -27,7 +27,7 @@ export default function Home() {
       {started && <CustomCursor />}
       {started && <Navbar />}
       {started && <ScrollProgress />}
-      <main className={started ? "opacity-100" : "opacity-0"}>
+      <main className={`transition-opacity duration-700 ${started ? "opacity-100" : "opacity-0"}`}>
         <Hero />
         <Place />
         <LivingInstitution />
