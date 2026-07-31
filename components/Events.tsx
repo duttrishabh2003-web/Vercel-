@@ -1,29 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { events } from "@/data/events";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
-
-const events = [
-  {
-    title: "Abhijit Chakraborty Memorial Swiss Teams",
-    date: "4–5 July 2026",
-    organiser: "West Bengal Bridge Association",
-    purpose: "Memorial bridge tournament hosted in honour of Abhijit Chakraborty.",
-    venue: "Subarnabanik Samaj of Calcutta",
-  },
-  {
-    title: "West Bengal Bridge Association Interstate Trial 2026",
-    date: "23–24 May 2026",
-    organiser: "West Bengal Bridge Association",
-    purpose: "Interstate trial competition in bridge.",
-    venue: "Subarnabanik Samaj of Calcutta",
-  },
-];
 
 export default function Events() {
   const ref = useRef<HTMLElement>(null);
@@ -72,6 +57,15 @@ export default function Events() {
       <p className="mt-12 text-ink/50 text-sm italic">
         UPCOMING EVENTS WILL APPEAR HERE AS THEY ARE CONFIRMED.
       </p>
+
+      <div className="mt-10">
+        <Link
+          href="/events"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-ink text-cream text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-maroon transition-colors"
+        >
+          VIEW ALL EVENTS & MORE <span aria-hidden="true">→</span>
+        </Link>
+      </div>
 
       <div className="mt-24 border-t border-ink/10 pt-16">
         <p className="text-maroon text-[10px] uppercase tracking-[0.25em] mb-4">ABHIJIT CHAKRABORTY</p>
