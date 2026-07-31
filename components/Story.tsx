@@ -26,16 +26,16 @@ export default function Story() {
   useEffect(() => {
     if (!trackRef.current) return;
     const track = trackRef.current;
-    const width = track.scrollWidth - window.innerWidth;
+    const getWidth = () => track.scrollWidth - window.innerWidth;
 
     const ctx = gsap.context(() => {
       gsap.to(track, {
-        x: -width,
+        x: () => -getWidth(),
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
-          end: () => `+=${width}`,
+          end: () => `+=${getWidth()}`,
           pin: true,
           scrub: 1,
           anticipatePin: 1,

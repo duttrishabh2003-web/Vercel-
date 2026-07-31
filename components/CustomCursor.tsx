@@ -28,8 +28,8 @@ export default function CustomCursor() {
     };
 
     const onEnter = (e: Event) => {
-      const target = e.target as HTMLElement;
-      const text = target.dataset.cursor || "";
+      const target = (e.target as HTMLElement).closest("[data-cursor]") as HTMLElement | null;
+      const text = target?.dataset.cursor || "";
       setLabel(text);
       gsap.to(dotRef.current, { scale: text ? 0 : 1, duration: 0.2 });
       gsap.to(labelRef.current, { scale: text ? 1 : 0, duration: 0.2 });
@@ -42,13 +42,13 @@ export default function CustomCursor() {
     };
 
     document.addEventListener("mousemove", onMove);
-    document.addEventListener("mouseenter", onEnter, true);
-    document.addEventListener("mouseleave", onLeave, true);
+    document.addEventListener("mouseover", onEnter, true);
+    document.addEventListener("mouseout", onLeave, true);
 
     return () => {
       document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseenter", onEnter, true);
-      document.removeEventListener("mouseleave", onLeave, true);
+      document.removeEventListener("mouseover", onEnter, true);
+      document.removeEventListener("mouseout", onLeave, true);
     };
   }, []);
 

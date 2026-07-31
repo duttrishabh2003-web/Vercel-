@@ -8,10 +8,12 @@ const nav = [
   { label: "The Place", href: "#place" },
   { label: "Story", href: "#story" },
   { label: "Community", href: "#community" },
-  { label: "Events & More", href: "/events" },
+  { label: "Events", href: "/events" },
   { label: "Archive", href: "#archive" },
   { label: "Venue", href: "#venue" },
+  { label: "People", href: "#people" },
   { label: "Contact", href: "#contact" },
+  { label: "Login", href: "/login" },
 ];
 
 function resolveHref(pathname: string, href: string) {

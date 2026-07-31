@@ -60,6 +60,7 @@ export default function Hero() {
               DISCOVER OUR STORY
             </a>
             <button
+              onClick={() => document.getElementById("story")?.scrollIntoView({ behavior: "smooth" })}
               className="inline-flex items-center gap-2 px-6 py-3 border border-cream/30 text-cream text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-cream/10 transition-colors"
               data-cursor="PLAY"
             >
